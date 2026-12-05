@@ -13,15 +13,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet" />
 <style>
-:root{--a:#ffb3c7;--g:#ffd98e;--r:#ff4d5e;--glass:rgba(12,10,40,.5);--line:rgba(255,255,255,.18);--ser:"Shippori Mincho",Georgia,serif;
---hero:none /* optional: url("hero.jpg") for your own twilight artwork */}
+:root{--a:#ffb3c7;--g:#ffd98e;--r:#ff4d5e;--glass:rgba(12,10,40,.5);--line:rgba(255,255,255,.18);--ser:"Shippori Mincho",Georgia,serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:"Zen Maru Gothic","Segoe UI",sans-serif;color:#f6f0ff;background:#05071a;overflow-x:hidden;line-height:1.7}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--g);outline-offset:3px}
 #sky{position:fixed;inset:0;z-index:-3}
-#cv{position:fixed;inset:0;z-index:-1;pointer-events:none}
+#cv{position:fixed;inset:0;z-index:-2;pointer-events:none}
 #prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:90;background:linear-gradient(90deg,var(--r),var(--a),var(--g));box-shadow:0 0 12px var(--a)}
 #thread{position:fixed;left:.9rem;top:0;width:40px;height:100vh;z-index:5;pointer-events:none;filter:drop-shadow(0 0 5px var(--r))}
 @media(max-width:1250px){#thread{display:none}}
@@ -51,14 +50,12 @@ section{min-height:100vh;padding:6.5rem 1.5rem;display:flex;flex-direction:colum
 
 /* HERO */
 #home{overflow:hidden;padding-top:5rem}
-#herobg{position:absolute;inset:0;z-index:-1;background:var(--hero) center/cover no-repeat;mask-image:linear-gradient(#000 86%,transparent);-webkit-mask-image:linear-gradient(#000 86%,transparent);will-change:transform,opacity}
-#herobg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(5,7,26,.5),transparent 70%);pointer-events:none}
-#scene{width:100%;height:100%;display:var(--scene,block)}
-#scene [data-p]{will-change:transform}
-.cl{animation:c1 50s ease-in-out infinite alternate}.cl2{animation:c1 70s ease-in-out infinite alternate-reverse}
-@keyframes c1{to{transform:translateX(90px)}}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .rf{animation:sh 4s ease-in-out infinite alternate}
 @keyframes sh{from{opacity:.1;transform:translateX(-14px)}to{opacity:.55;transform:translateX(14px)}}
+#loc{position:fixed;left:3.2rem;bottom:1.1rem;z-index:60;font-family:var(--ser);letter-spacing:.3em;font-size:.75rem;color:var(--g);height:1.2em;pointer-events:none;text-shadow:0 0 10px #000}
+#loc span{position:absolute;left:0;white-space:nowrap}#l2{opacity:0}
+@media(max-width:1250px){#loc{left:1rem}}
 .hero{text-shadow:0 1px 14px rgba(5,7,26,.75)}
 .comet{position:absolute;top:8%;right:-5%;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 28px 10px rgba(255,200,170,.7);animation:fly 15s linear infinite;opacity:0;z-index:-1}
 .comet::before{content:"";position:absolute;left:5px;top:50%;width:420px;height:4px;transform:translateY(-50%);background:linear-gradient(90deg,rgba(255,225,195,.95),transparent);border-radius:4px}
@@ -160,7 +157,7 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--a),var(--g));-web
 .tk p{font-size:.88rem;opacity:.85}
 
 /* CONTACT */
-#contact{text-align:center;overflow:hidden;padding-bottom:9rem}
+#contact{text-align:center;overflow:hidden}
 #contact h2{font-family:var(--ser);font-weight:800;font-size:clamp(2rem,6vw,3.8rem);line-height:1.2;text-shadow:0 2px 24px rgba(0,0,0,.5)}
 #contact p{max-width:32rem;margin:1rem auto 2rem;text-shadow:0 1px 10px rgba(0,0,0,.6)}
 #contact .soc{justify-content:center;margin-top:1.8rem}
@@ -183,6 +180,15 @@ footer{text-align:center;padding:1.2rem;font-size:.8rem;background:#0b0820;color
 <body>
 <div id="ld" role="button" tabindex="0"><h2>PURNAMA R N</h2><p>— CLICK TO START —</p></div>
 <div id="prog"></div><div id="sky"></div><canvas id="cv"></canvas>
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><radialGradient id="gw"><stop offset="0" stop-color="#fff0c4" stop-opacity=".95"/><stop offset=".35" stop-color="#ffb08a" stop-opacity=".5"/><stop offset="1" stop-color="#ff7a9a" stop-opacity="0"/></radialGradient>
+<linearGradient id="lk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--l1)"/><stop offset="1" style="stop-color:var(--l2)"/></linearGradient></defs>
+<g id="sun"><circle cx="800" cy="640" r="440" fill="url(#gw)"/><circle cx="800" cy="640" r="46" fill="#fff4d6"/></g>
+<g id="Lf"></g><g id="Lm"></g>
+<rect x="0" y="700" width="1600" height="200" fill="url(#lk)"/><g id="rf" fill="#ffd9b0" style="opacity:var(--rfo)"></g>
+<g id="Ln"></g><g id="Lg"></g></svg>
+<div id="loc" aria-hidden="true"><span id="l1">糸守 · ITOMORI</span><span id="l2">東京 · TOKYO</span></div>
+
 <svg id="thread" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true"><path id="th" d="M20 0C42 120 -2 240 20 360S42 600 20 720 0 880 20 1000" fill="none" stroke="#ff4d5e" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>
 
 <nav id="dots">
@@ -190,27 +196,7 @@ footer{text-align:center;padding:1.2rem;font-size:.8rem;background:#0b0820;color
 </nav>
 
 <section id="home">
-  <div id="herobg"><svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<defs>
-<linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1450" stop-opacity="0"/><stop offset=".4" stop-color="#4a2a7a" stop-opacity=".55"/><stop offset=".7" stop-color="#c4527f" stop-opacity=".92"/><stop offset=".88" stop-color="#ff8f6b"/><stop offset="1" stop-color="#ffd98e"/></linearGradient>
-<radialGradient id="gw"><stop offset="0" stop-color="#fff0c4" stop-opacity=".95"/><stop offset=".35" stop-color="#ffb08a" stop-opacity=".5"/><stop offset="1" stop-color="#ff7a9a" stop-opacity="0"/></radialGradient>
-<linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3588a"/><stop offset="1" stop-color="#6e3b80"/></linearGradient>
-<linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a3678"/><stop offset="1" stop-color="#2f2062"/></linearGradient>
-<linearGradient id="m3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d1f5c"/><stop offset="1" stop-color="#140e38"/></linearGradient>
-<linearGradient id="lk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8808c"/><stop offset=".35" stop-color="#8a4688"/><stop offset="1" stop-color="#1c1450"/></linearGradient>
-</defs>
-<g data-p="3"><rect x="-40" y="0" width="1680" height="700" fill="url(#sg)"/>
-<circle cx="900" cy="610" r="430" fill="url(#gw)"/><circle cx="900" cy="600" r="44" fill="#fff4d6" opacity=".92"/>
-<g class="cl"><g fill="#ff9fb8" opacity=".35"><ellipse cx="300" cy="430" rx="190" ry="22"/><ellipse cx="380" cy="414" rx="110" ry="17"/></g><ellipse cx="760" cy="350" rx="270" ry="15" fill="#e987b0" opacity=".3"/></g>
-<g class="cl2"><g fill="#ffd98e" opacity=".32"><ellipse cx="1120" cy="480" rx="230" ry="20"/><ellipse cx="1200" cy="464" rx="120" ry="15"/></g><ellipse cx="520" cy="520" rx="200" ry="14" fill="#ffb08a" opacity=".3"/></g></g>
-<g data-p="6"><path d="M-40 640V470C20 450 110 400 170 410C230 420 260 380 330 360C400 340 440 400 520 420C600 440 650 470 760 500C900 530 1000 560 1100 590L1100 640Z" fill="url(#m1)"/></g>
-<g data-p="9"><g id="city" fill="#3a2468"></g></g>
-<g data-p="12"><path d="M-40 650V420C80 380 140 300 230 290C310 282 350 340 430 360C520 382 560 440 680 480C780 512 860 560 960 610L960 650Z" fill="url(#m2)"/></g>
-<g data-p="16"><path d="M-40 700V540C70 500 150 470 240 500C330 530 380 590 480 610C560 626 620 650 720 700Z" fill="url(#m3)"/></g>
-<g data-p="4"><rect x="-40" y="640" width="1680" height="260" fill="url(#lk)"/><g id="rf" fill="#ffd9b0"></g></g>
-<g data-p="26" fill="#0b0820"><path d="M-40 900V800C200 765 330 805 520 812C760 826 900 802 1120 816C1340 830 1480 792 1640 780V900Z"/><g id="trees"></g>
-<g id="tori"><path d="M1190 700Q1275 714 1360 700L1366 682Q1275 696 1184 682Z"/><rect x="1214" y="720" width="122" height="9"/><rect x="1222" y="700" width="13" height="150"/><rect x="1316" y="700" width="13" height="150"/></g></g>
-</svg></div><div class="comet"></div><div class="comet b"></div>
+  <div class="comet"></div><div class="comet b"></div>
   <div class="hero">
     <div class="photo rv" id="photo"><img src="pur.png" alt="Purnama Ridzky Nugraha" onerror="this.outerHTML='<div class=ph>Place your photo here<br>(pur.png, 3:4)</div>'" /></div>
     <div style="max-width:34rem">
@@ -278,8 +264,7 @@ footer{text-align:center;padding:1.2rem;font-size:.8rem;background:#0b0820;color
   <h2 class="rv">Let's build something<br>worth remembering.</h2>
   <p class="rv">Have a data or web project in mind? I'd love to hear about it.</p>
   <div class="rv"><a class="btn" href="mailto:purnamanugraha492@gmail.com">Send an Email</a><a class="btn o" href="https://www.linkedin.com/in/purnama-ridzky-nugraha/" target="_blank" rel="noopener">Connect on LinkedIn</a></div>
-  <svg id="sk" viewBox="0 0 1400 130" preserveAspectRatio="none" aria-hidden="true"></svg>
-</section>
+  </section>
 <footer>&copy; 2026 Purnama Ridzky Nugraha</footer>
 
 <div class="mbg" id="modal" aria-hidden="true" role="dialog" aria-modal="true"><div class="modal"><button class="x" aria-label="Close">&times;</button><h3 id="m-t"></h3><p id="m-x"></p><p><em id="m-r"></em></p><div class="chips" id="m-c"></div><p style="margin-top:1.2rem"><a class="btn" id="m-u" target="_blank" rel="noopener">Open repository</a></p></div></div>
@@ -315,20 +300,32 @@ $("#pols").innerHTML=med.map((m,i)=>`<div class="pol rv" style="--d:${i*.1}s"><d
 $("#pj").innerHTML=prj.map((p,i)=>`<div class="card gl tl rv${p.f?" f":""}" data-i="${i}" tabindex="0" role="button"><h3>${p.t}</h3><p>${p.d}</p><div class="chips">${p.k.map(k=>`<span>${k}</span>`).join("")}</div><a class="go" href="${p.u}" target="_blank" rel="noopener">View on GitHub →</a></div>`).join("");
 $("#skl").innerHTML=Object.entries(skl).map(([g,a])=>`<div class="grp rv"><h3>${g}</h3><div class="orbs">${a.map(s=>`<div class="orb"><div>${s[1]?`<img src="icons/${s[1]}" alt="" onerror="this.outerHTML='${s[0][0]}'">`:s[0][0]}</div>${s[0]}</div>`).join("")}</div></div>`).join("");
 $("#tks").innerHTML=tks.map((t,i)=>{const l=t[2].startsWith("http");return`<${l?`a href="${t[2]}" target="_blank" rel="noopener"`:"div"} class="tk rv" style="--d:${i*.1}s"><small>${t[0]}</small><h3>${t[1]}</h3><p>${l?"Open →":t[2]}</p></${l?"a":"div"}>`}).join("");
-(()=>{let h="",x=0;while(x<1400){const w=28+Math.random()*60,t=30+Math.random()*90;h+=`<rect x="${x}" y="${130-t}" width="${w}" height="${t}"/>`;for(let j=0;j<4;j++)if(Math.random()<.5)h+=`<rect class="w" x="${x+4+Math.random()*(w-12)}" y="${130-t+6+Math.random()*(t-14)}" width="3" height="4" opacity=".8"/>`;x+=w+2}$("#sk").innerHTML=h})();
 
-/* ---------- SCENE (pure SVG landscape) ---------- */
-(()=>{const R=Math.random,P=(a,b)=>a+R()*(b-a);
-let c="",x=880;while(x<1640){const w=P(26,70),h=P(40,190),y=650-h;c+=`<rect x="${x|0}" y="${y|0}" width="${w|0}" height="${h|0}"/>`;
- for(let i=0;i<Math.min(7,h/18|0);i++)if(R()<.55)c+=`<rect x="${(x+P(4,w-9))|0}" y="${(y+P(6,h-12))|0}" width="3" height="4" fill="#ffd98e" opacity=".85"/>`;x+=w+P(0,4)}
-c+='<path d="M1250 650L1266 400L1270 400L1286 650Z"/><rect x="1266" y="360" width="4" height="40"/><rect x="1256" y="500" width="24" height="5" fill="#4a2e80"/>';
-document.getElementById("city").innerHTML=c;
-let r="";for(let i=0;i<16;i++){const y=655+i*i*.75+i*4,w=P(60,200)*(1-i/26),cx=900+P(-60,60);r+=`<rect class="rf" x="${(cx-w/2)|0}" y="${y|0}" width="${w|0}" height="2.5" rx="1" style="animation-delay:${(R()*-4).toFixed(2)}s;animation-duration:${P(3,6).toFixed(1)}s"/>`}
-document.getElementById("rf").innerHTML=r;
-let t="";for(let x=-20;x<720;x+=P(26,52)){const h=P(70,170),w=h*.34,b=815-P(0,20);t+=`<path d="M${x|0} ${b|0}L${(x+w/2)|0} ${(b-h)|0}L${(x+w)|0} ${b|0}Z"/>`}
-document.getElementById("trees").innerHTML=t;
-const L=[...document.querySelectorAll("#scene [data-p]")];
-addEventListener("mousemove",e=>{if(sy>innerHeight)return;const px=e.clientX/innerWidth-.5,py=e.clientY/innerHeight-.5;L.forEach(g=>{const p=+g.dataset.p;g.style.transform=`translate(${(-px*p).toFixed(1)}px,${(-py*p*.4).toFixed(1)}px)`})})})();
+/* ---------- SCENE: one fixed panorama that pans as you scroll (Itomori -> Tokyo) ---------- */
+const layers={},CS={m1:[[46,50,118],[196,104,134]],m2:[[24,26,74],[122,62,118]],m3:[[13,14,46],[58,36,92]],c:[[28,28,78],[78,46,106]],c2:[[18,18,56],[48,30,80]],fg:[[7,8,26],[12,9,34]],l1:[[28,38,100],[244,150,132]],l2:[[8,10,40],[56,34,96]]},DX={Lf:800,Lm:1500,Ln:2400,Lg:3400};
+(()=>{let a=7;const R=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},P=(l,h)=>l+R()*(h-l),B=700;
+const ridge=(x0,x1,amp,env,k)=>{let d=`M${x0} ${B+25}`,p1=P(0,6),p2=P(0,6);for(let x=x0;x<=x1;x+=24){const n=.5+.5*(Math.sin(x*k+p1)*.6+Math.sin(x*k*2.7+p2)*.4);d+=`L${x} ${(B-4-amp*env(x)*n)|0}`}return d+`L${x1} ${B+25}Z`};
+const city=(x0,x1,h0,h1,lit)=>{let c="",w="",x=x0;while(x<x1){const bw=P(28,76),h=P(h0,h1)*(.6+.4*Math.min(1,(x-x0)/500));c+=`<rect x="${x|0}" y="${(B-h)|0}" width="${bw|0}" height="${(h+4)|0}"/>`;for(let i=0;i<lit&&i<h/20;i++)if(R()<.6)w+=`<rect x="${(x+P(4,bw-8))|0}" y="${(B-h+P(6,h-14))|0}" width="3" height="4"/>`;x+=bw+P(0,5)}return[c,w]};
+const fade=(a,z,lo)=>x=>x<a?1:Math.max(lo,1-(x-a)/(z-a)*(1-lo)),W='<g style="fill:#ffd98e;opacity:var(--win)">';
+let v="";for(let i=0;i<16;i++)v+=`<rect x="${(P(330,960))|0}" y="${(B-P(3,9))|0}" width="3" height="3"/>`;
+let [c,w]=city(1700,2550,30,110,2);
+layers.Lf=document.getElementById("Lf");layers.Lf.innerHTML=`<path style="fill:var(--m1)" d="${ridge(-100,2550,230,fade(900,1600,.15),.004)}"/><g style="fill:var(--m1)">${c}</g>${W}${w+v}</g>`;
+[c,w]=city(1900,3450,50,180,3);
+layers.Lm=document.getElementById("Lm");layers.Lm.innerHTML=`<path style="fill:var(--m2)" d="${ridge(-100,3450,290,fade(1300,2000,.12),.0032)}"/><g style="fill:var(--c)">${c}</g>${W}${w}</g>`;
+[c,w]=city(2700,4150,70,250,4);
+layers.Ln=document.getElementById("Ln");layers.Ln.innerHTML=`<path style="fill:var(--m3)" d="${ridge(-100,4150,170,fade(1000,1700,.1),.005)}"/><g style="fill:var(--c2)">${c}<path d="M3520 700L3545 430L3550 370H3556L3561 430L3586 700Z"/><rect x="3538" y="400" width="26" height="6"/><rect x="3552" y="330" width="2" height="40"/></g>${W}${w}</g>`;
+let g="M-100 900V812",t="",po="";for(let x=-100;x<=5200;x+=40)g+=`L${x} ${(812+Math.sin(x*.011)*9+Math.sin(x*.037)*4)|0}`;g+="V900Z";
+for(let x=-60;x<1050;x+=P(26,52)){const h=P(70,170),bw=h*.34,b=820-P(0,18);t+=`<path d="M${x|0} ${b|0}L${(x+bw/2)|0} ${(b-h)|0}L${(x+bw)|0} ${b|0}Z"/>`}
+let pv=null;for(let x=2700;x<5200;x+=P(520,640)){po+=`<rect x="${x|0}" y="520" width="10" height="340"/><rect x="${(x-46)|0}" y="540" width="92" height="7"/>`;if(pv!=null)po+=`<path fill="none" stroke-width="2" d="M${pv+40} 548Q${((x+pv)/2)|0} 650 ${x-40} 548"/>`;pv=x}
+layers.Lg=document.getElementById("Lg");layers.Lg.innerHTML=`<g style="fill:var(--fg);stroke:var(--fg)" stroke-width="0"><path d="${g}"/>${t}${po}<path d="M1190 700Q1275 714 1360 700L1366 682Q1275 696 1184 682Z"/><rect x="1214" y="720" width="122" height="9"/><rect x="1222" y="700" width="13" height="150"/><rect x="1316" y="700" width="13" height="150"/></g>`;
+let r="";for(let i=0;i<16;i++){const y=706+i*i*.7+i*4,rw=P(60,220)*(1-i/26),cx=800+P(-60,60);r+=`<rect class="rf" x="${(cx-rw/2)|0}" y="${y|0}" width="${rw|0}" height="2.5" rx="1" style="animation-delay:${(R()*-4).toFixed(2)}s;animation-duration:${P(3,6).toFixed(1)}s"/>`}
+document.getElementById("rf").innerHTML=r})();
+const lerp=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t)),clamp=x=>Math.max(0,Math.min(1,x));
+function updateScene(p){const st=$("#scene").style;for(const k in CS)st.setProperty("--"+k,`rgb(${lerp(CS[k][0],CS[k][1],p)})`);
+ st.setProperty("--win",(.95-.7*p).toFixed(2));st.setProperty("--rfo",(.25+.75*p).toFixed(2));
+ for(const k in DX)layers[k].setAttribute("transform",`translate(${(-p*DX[k]).toFixed(1)} 0)`);
+ const s=$("#sun");s.setAttribute("transform",`translate(0 ${((1-clamp(p*1.25))*230)|0})`);s.style.opacity=clamp(p*1.6);
+ $("#l1").style.opacity=clamp(1-(p-.3)/.2);$("#l2").style.opacity=clamp((p-.5)/.2)}
 
 /* ---------- LOADER ---------- */
 const go=()=>{const l=$("#ld");if(!l||l.classList.contains("off"))return;l.classList.add("off");setTimeout(()=>{l.remove();$$("#home .rv").forEach(e=>e.classList.add("in"))},500)};
@@ -354,7 +351,7 @@ function onScroll(){sy=scrollY;const max=document.documentElement.scrollHeight-i
   const f=prog*(stops.length-1),i=Math.min(Math.floor(f),stops.length-2),t=f-i;
   $("#sky").style.background=`linear-gradient(rgb(${mix(stops[i][0],stops[i+1][0],t)}),rgb(${mix(stops[i][1],stops[i+1][1],t)}))`;
   $("#prog").style.width=prog*100+"%";th.style.strokeDashoffset=TL*(1-prog);
-  const hb=$("#herobg");hb.style.transform=`translateY(${sy*.35}px) scale(${1+sy/4000})`;hb.style.opacity=Math.max(0,1-sy/(innerHeight*.9))}
+  updateScene(prog)}
 addEventListener("scroll",onScroll,{passive:true});onScroll();
 
 /* ---------- STARS + FALLING STARS ---------- */
